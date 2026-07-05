@@ -168,6 +168,7 @@ header h2:focus,header .sub:focus{background:rgba(0,0,0,.25);box-shadow:0 0 0 2p
   </div>
   <div class="toolbar">
     <button class="tbtn" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
+    <button class="tbtn" onclick="downloadCopy()">💾 Download Updated File</button>
     <button class="tbtn" onclick="window.print()">🖨 Print / Save as PDF</button>
   </div>
 </header>
@@ -423,6 +424,7 @@ function recalc(){
   ].sort((a,b)=> b.stars-a.stars || b.hours-a.hours).slice(0,6);
   renderCritical(allItems);
   firstRender=false;
+  saveState();
 }
 
 function delTask(btn){
@@ -490,6 +492,44 @@ function attachDragList(containerId, itemSelector){
   });
 }
 
+// ---- Auto-save content so a refresh doesn't lose edits (same browser only) ----
+function saveState(){
+  try{
+    const state={
+      title:document.querySelector('header h2').innerHTML,
+      sub:document.querySelector('header .sub').innerHTML,
+      daily:document.getElementById('dailyList').innerHTML,
+      weekly:document.getElementById('weeklyList').innerHTML,
+      monthly:document.getElementById('monthlyList').innerHTML
+    };
+    localStorage.setItem('dashboardState',JSON.stringify(state));
+  }catch(e){}
+}
+function loadState(){
+  try{
+    const raw=localStorage.getItem('dashboardState');
+    if(!raw) return false;
+    const state=JSON.parse(raw);
+    document.querySelector('header h2').innerHTML=state.title;
+    document.querySelector('header .sub').innerHTML=state.sub;
+    document.getElementById('dailyList').innerHTML=state.daily;
+    document.getElementById('weeklyList').innerHTML=state.weekly;
+    document.getElementById('monthlyList').innerHTML=state.monthly;
+    return true;
+  }catch(e){ return false; }
+}
+
+// ---- Download a standalone copy with current edits baked in (for re-uploading to GitHub) ----
+function downloadCopy(){
+  const clone=document.documentElement.cloneNode(true);
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  const blob=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='index.html'; a.click();
+  URL.revokeObjectURL(url);
+}
+
 // ---- Light / Dark theme ----
 function applyTheme(mode){
   document.body.classList.toggle('light', mode==='light');
@@ -502,9 +542,18 @@ function toggleTheme(){
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
+  let maxId=0;
+  document.querySelectorAll('[data-id]').forEach(el=>{
+    const n=parseInt((el.dataset.id||'').replace('item',''),10);
+    if(!isNaN(n)&&n>maxId) maxId=n;
+  });
+  idCounter=maxId;
   let saved='dark';
   try{ saved=localStorage.getItem('dashboardTheme')||'dark'; }catch(e){}
   applyTheme(saved);
+  loadState();
+  document.querySelector('header h2').addEventListener('input',saveState);
+  document.querySelector('header .sub').addEventListener('input',saveState);
   document.querySelectorAll('.task,.card').forEach(assignId);
   attachItemListeners(document.body);
   attachDragList('dailyList','.task');
