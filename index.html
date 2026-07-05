@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)file:///C:/Users/saleha/Downloads/Ahmed%20Saleh%20Tasks%20Dashboard.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ahmed Saleh Tasks Dashboard</title>
+<style>
+:root{
+  --bg:#08111f;
+  --headerGrad1:#0f4c81;--headerGrad2:#2563eb;
+  --text:#ffffff;
+  --panelBg:#121c30;
+  --taskBg:#17253f;
+  --shadow:rgba(0,0,0,.3);
+  --accentNum:#49c7ff;
+  --titleColor:#7dd3fc;
+  --subtitleColor:#5b7aa6;
+  --addBtnBg:#2563eb;--addBtnBgHover:#1d4ed8;
+  --handleColor:#4b5a78;
+  --focusBg:#0f1b30;--focusRing:#2563eb;--focusRingSoft:#93c5fd;
+  --hoursBg:#2563eb;--hoursOffBg:#2a3550;--hoursOffColor:#93a3c2;
+  --checkAccent:#22c55e;
+  --delColor:#4b5a78;--delHover:#f87171;
+  --noteColor:#5b7aa6;--noteHover:#93c5fd;
+  --descBg:#0f1b30;--descColor:#c7d6ef;--descPlaceholder:#5b7aa6;
+  --dotD1:#4cc9ff;--dotD2:#7565ff;--dotD3:#00d5a7;
+  --donutInner:#121c30;
+  --barBg:#223454;--fillGrad1:#22c55e;--fillGrad2:#4cc9ff;
+  --h5:#7f1d1d;--h4:#92400e;--h3:#1e3a5f;--h2:#243044;--h1:#1b2436;
+  --heatNameColor:#f1f5f9;--heatHrsColor:#cbd5e1;
+  --resetColor:#93c5fd;
+  --hrsColor:#ffffff;
+  --strikeColor:#64748b;
+  --toolbarBg:rgba(255,255,255,.15);--toolbarBorder:rgba(255,255,255,.3);--toolbarHover:rgba(255,255,255,.28);
+  --hintColor:#93c5fd;
+  --emptyColor:#5b7aa6;
+}
+body.light{
+  --bg:#eef2f8;
+  --headerGrad1:#2563eb;--headerGrad2:#3b82f6;
+  --text:#152238;
+  --panelBg:#ffffff;
+  --taskBg:#f1f5f9;
+  --shadow:rgba(30,41,59,.14);
+  --accentNum:#1d4ed8;
+  --titleColor:#1d4ed8;
+  --subtitleColor:#64748b;
+  --addBtnBg:#2563eb;--addBtnBgHover:#1d4ed8;
+  --handleColor:#94a3b8;
+  --focusBg:#e0e7ff;--focusRing:#2563eb;--focusRingSoft:#93c5fd;
+  --hoursBg:#2563eb;--hoursOffBg:#e2e8f0;--hoursOffColor:#64748b;
+  --checkAccent:#16a34a;
+  --delColor:#94a3b8;--delHover:#dc2626;
+  --noteColor:#64748b;--noteHover:#1d4ed8;
+  --descBg:#f8fafc;--descColor:#334155;--descPlaceholder:#94a3b8;
+  --dotD1:#2563eb;--dotD2:#7c3aed;--dotD3:#059669;
+  --donutInner:#ffffff;
+  --barBg:#e2e8f0;--fillGrad1:#16a34a;--fillGrad2:#2563eb;
+  --h5:#fecaca;--h4:#fed7aa;--h3:#bfdbfe;--h2:#e2e8f0;--h1:#f1f5f9;
+  --heatNameColor:#152238;--heatHrsColor:#475569;
+  --resetColor:#1d4ed8;
+  --hrsColor:#152238;
+  --strikeColor:#94a3b8;
+  --toolbarBg:rgba(37,99,235,.08);--toolbarBorder:rgba(37,99,235,.3);--toolbarHover:rgba(37,99,235,.16);
+  --hintColor:#475569;
+  --emptyColor:#64748b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact;transition:background .25s,color .25s}
+header{padding:18px 28px;background:linear-gradient(135deg,var(--headerGrad1),var(--headerGrad2));display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header h2{margin:0;outline:none;padding:2px 4px;border-radius:6px;color:#ffffff}
+header .sub{outline:none;padding:2px 4px;border-radius:6px;display:inline-block;color:#ffffff}
+header h2:focus,header .sub:focus{background:rgba(0,0,0,.25);box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.tbtn{background:var(--toolbarBg);border:1px solid var(--toolbarBorder);color:#ffffff;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13px;white-space:nowrap}
+.tbtn:hover{background:var(--toolbarHover)}
+.hint{font-size:12px;color:var(--hintColor);text-align:center;padding:6px 0 0}
+.wrap{max-width:1920px;margin:auto;padding:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi,.panel,.card{background:var(--panelBg);border-radius:18px;box-shadow:0 8px 24px var(--shadow)}
+.kpi{padding:18px;text-align:center;color:var(--text)}
+.num{font-size:42px;font-weight:700;color:var(--accentNum)}
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
+.panel{padding:16px;color:var(--text)}
+.title{color:var(--titleColor);font-size:21px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.subtitle{color:var(--subtitleColor);font-size:12px;margin:-6px 0 10px}
+.addBtn{background:var(--addBtnBg);border:none;color:#fff;border-radius:10px;padding:5px 12px;cursor:pointer;font-size:13px}
+.addBtn:hover{background:var(--addBtnBgHover)}
+
+.task{background:var(--taskBg);padding:12px;border-radius:12px;margin:8px 0;transition:opacity .25s,filter .25s,box-shadow .15s,background .25s;color:var(--text)}
+.task.off{opacity:.4;filter:grayscale(.5)}
+.task.off .txt{text-decoration:line-through;text-decoration-color:var(--strikeColor)}
+.task.off .hours{background:var(--hoursOffBg);color:var(--hoursOffColor)}
+.taskRow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.handle{cursor:grab;color:var(--handleColor);font-size:16px;padding:0 4px;flex:none;user-select:none}
+.handle:active{cursor:grabbing}
+.task .txt,.card .txt{flex:1;outline:none;padding:2px 4px;border-radius:6px;-webkit-user-drag:none;color:var(--text)}
+.task .txt:focus,.card .txt:focus{background:var(--focusBg);box-shadow:0 0 0 2px var(--focusRing)}
+.hours{background:var(--hoursBg);padding:5px 10px;border-radius:14px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:4px;transition:background .25s,color .25s;-webkit-user-drag:none;color:#ffffff}
+.hoursNum{outline:none;min-width:14px;display:inline-block;text-align:center;border-radius:4px;color:inherit}
+.hoursNum:focus{background:var(--focusBg);box-shadow:0 0 0 2px var(--focusRingSoft);color:var(--text)}
+.check{accent-color:var(--checkAccent);width:18px;height:18px;flex:none;cursor:pointer}
+.del{background:none;border:none;color:var(--delColor);cursor:pointer;font-size:13px;flex:none;line-height:1;opacity:.45;transition:opacity .2s,color .2s;padding:2px}
+.task:hover .del,.card:hover .del{opacity:1}
+.del:hover{color:var(--delHover)}
+.noteToggle{background:none;border:none;color:var(--noteColor);cursor:pointer;font-size:12px;padding:2px 4px;opacity:.7;flex:none;white-space:nowrap}
+.noteToggle:hover{opacity:1;color:var(--noteHover)}
+.desc{margin-top:8px;background:var(--descBg);border-radius:8px;padding:8px 10px;font-size:13px;color:var(--descColor);outline:none;display:none;min-height:20px}
+.desc:focus{box-shadow:0 0 0 2px var(--focusRing)}
+.desc.show{display:block}
+.desc:empty:before{content:'Add a short description or note here…';color:var(--descPlaceholder)}
+.task.dragging,.card.dragging{opacity:.35}
+
+.rightLegend{display:flex;justify-content:center;gap:18px;margin-top:10px;color:var(--text)}
+.item{display:flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%}
+.d1{background:var(--dotD1)}.d2{background:var(--dotD2)}.d3{background:var(--dotD3)}
+.donutwrap{display:flex;align-items:center;justify-content:center;gap:25px}
+.donut{width:240px;height:240px;border-radius:50%;position:relative;opacity:0;transform:scale(.82);transition:opacity .7s ease,transform .7s ease,background .5s}
+.donut.show{opacity:1;transform:scale(1)}
+.donut:after{content:'Workload';position:absolute;inset:42px;background:var(--donutInner);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--text)}
+.monthly{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.card{padding:12px;background:var(--taskBg);transition:opacity .25s,filter .25s,background .25s;color:var(--text)}
+.card.off{opacity:.4;filter:grayscale(.5)}
+.card.off .txt{text-decoration:line-through;text-decoration-color:var(--strikeColor)}
+.cardTop{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.toprow{display:flex;justify-content:space-between;align-items:center;min-height:40px;gap:6px;margin-top:6px}
+.hrs{font-weight:700;color:var(--hrsColor);white-space:nowrap;display:flex;align-items:center;gap:3px}
+.bar{height:10px;background:var(--barBg);border-radius:10px;overflow:hidden;margin-top:8px}
+.fill{width:0%;height:100%;background:linear-gradient(90deg,var(--fillGrad1),var(--fillGrad2));transition:width .4s ease}
+.cardFooter{display:flex;justify-content:flex-end;margin-top:4px}
+
+.heatRow{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;margin-bottom:8px;opacity:0;transform:translateY(8px) scale(.97);animation:popRow .45s ease forwards}
+@keyframes popRow{to{opacity:1;transform:translateY(0) scale(1)}}
+.h5{background:var(--h5)}
+.h4{background:var(--h4)}
+.h3{background:var(--h3)}
+.h2{background:var(--h2)}
+.h1{background:var(--h1)}
+.heatStars{display:flex;gap:1px;flex:none}
+.starBtn{font-size:14px;color:var(--handleColor);cursor:pointer;user-select:none;display:inline-block;opacity:0;transform:scale(.3);animation:popStar .3s ease forwards}
+@keyframes popStar{to{opacity:1;transform:scale(1)}}
+.starBtn.filled{color:#fbbf24}
+.starBtn:hover{transform:scale(1.15)}
+.heatName{flex:1;font-size:13px;color:var(--heatNameColor);outline:none}
+.heatHrs{font-size:12px;color:var(--heatHrsColor);white-space:nowrap;flex:none}
+.resetBtn{background:none;border:none;color:var(--resetColor);cursor:pointer;font-size:13px;flex:none;opacity:.7}
+.resetBtn:hover{opacity:1}
+#criticalList>div{color:var(--emptyColor)}
+
+@media print{
+  .toolbar,.addBtn,.del,.hint,.handle,.noteToggle,.resetBtn{display:none!important}
+  :root,body,body.light{
+    --bg:#ffffff;--headerGrad1:#1d4ed8;--headerGrad2:#2563eb;--text:#152238;--panelBg:#ffffff;
+    --taskBg:#f1f5f9;--shadow:rgba(30,41,59,.12);--accentNum:#1d4ed8;--titleColor:#1d4ed8;
+    --subtitleColor:#475569;--descBg:#f8fafc;--descColor:#334155;--barBg:#e2e8f0;
+    --hoursOffBg:#e2e8f0;--hoursOffColor:#64748b;--h5:#fecaca;--h4:#fed7aa;--h3:#bfdbfe;--h2:#e2e8f0;--h1:#f1f5f9;
+    --heatNameColor:#152238;--heatHrsColor:#475569;--hrsColor:#152238;--donutInner:#ffffff;
+  }
+  body{background:#ffffff!important}
+  .check{-webkit-appearance:auto}
+  .desc:empty{display:none!important}
+}
+</style></head>
+<body class="">
+<div id="fullDashboard">
+<header>
+  <div>
+    <h2 contenteditable="true">Finance Operations Responsibilities Dashboard</h2>
+    <div class="sub" contenteditable="true">Ahmed Saleh | Current Responsibilities &amp; Time Allocation</div>
+  </div>
+  <div class="toolbar">
+    <button class="tbtn" id="themeToggle" onclick="toggleTheme()">☀️ Light Mode</button>
+    <button class="tbtn" onclick="window.print()">🖨 Print / Save as PDF</button>
+  </div>
+</header>
+<div class="hint">Click any text or hour number to edit. Drag ⠿ to reorder. Uncheck a task to mark it inactive.</div>
+<div class="wrap" id="dashboard">
+  <div class="kpis">
+    <div class="kpi"><div class="num" id="kpiDaily">4</div><div>Daily Tasks</div></div>
+    <div class="kpi"><div class="num" id="kpiWeekly">5</div><div>Weekly Tasks</div></div>
+    <div class="kpi"><div class="num" id="kpiMonthTasks">10</div><div>Month-End Tasks</div></div>
+    <div class="kpi"><div class="num" id="kpiMonthHours">27</div><div>Month-End Hours</div></div>
+  </div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="title">Daily Responsibilities <button class="addBtn" onclick="addTask(&#39;daily&#39;)">+ Add Task</button></div>
+      <div id="dailyList">
+        <div class="task" data-cat="daily" draggable="true" data-id="item1">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Follow Daily Emails</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true">Monitor, review, and respond to daily emails<br>To ensure timely communication, resolve operational issues, support ongoing financial activities</div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+        <div class="task" data-cat="daily" draggable="true" data-id="item2">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Follow Customs arrival Emails&nbsp;</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true">track incoming shipments</div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+        <div class="task" data-cat="daily" draggable="true" data-id="item3">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Updated Row Material &amp; Equipment Control Sheet</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true">update and record incoming&nbsp;invoices from customs arrival Emails<br>To support inventory control, improve data accuracy, and ensure that raw materials and equipment records are up to date for operational and financial reporting.</div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+      <div class="task" data-cat="daily" draggable="true" data-id="item18"><div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Recording Intercompany invoices on system</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div><div class="desc" contenteditable="true">After receiving and review intercompany invoices, classify them according to their nature (Raw Materials, Equipment, Spare Parts, or other categories), and record them accurately in the ERP system.</div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div></div>
+
+      <div class="title" style="margin-top:14px">Weekly Responsibilities <button class="addBtn" onclick="addTask(&#39;weekly&#39;)">+ Add Task</button></div>
+      <div id="weeklyList">
+        <div class="task" data-cat="weekly" draggable="true" data-id="item4">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Reviewing Local Payments (2 days × 4 hours)</span><span class="hours"><span class="hoursNum" contenteditable="true">8</span> hrs/week</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true"></div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+        <div class="task" data-cat="weekly" draggable="true" data-id="item5">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Reviewing In &amp; Out Payments (2 days × 4 hours)</span><span class="hours"><span class="hoursNum" contenteditable="true">8</span> hrs/week</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true"></div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+        <div class="task" data-cat="weekly" draggable="true" data-id="item6">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Classify Shipment Type on Customs Monthly Financial Sheet</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/week</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true">Review and validate the monthly customs shipment data received from the Customs team, verify the classification of shipments into Raw Materials and Equipment, further categorize Equipment shipments (FX, SP, and Other).</div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+        <div class="task" data-cat="weekly" draggable="true" data-id="item7" data-manual-stars="2">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Review received invoices from purchasing department</span><span class="hours"><span class="hoursNum" contenteditable="true">3</span> hrs/week</span><button class="del" onclick="delTask(this)">✕</button></div>
+          <div class="desc" contenteditable="true"></div>
+          <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
+        </div>
+      <div class="task" data-cat="weekly" draggable="true" data-id="item19" data-manual-stars="3"><div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Follow In‑Transit invoices&nbsp;</span><span class="hours"><span class="hoursNum" contenteditable="true">3</span> hrs/week</span><button class="del" onclick="delTask(this)">✕</button></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div></div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="title">Workload Distribution</div>
+        <div class="donutwrap"><div class="donut show" id="donut" style="background: conic-gradient(rgb(76, 201, 255) 0deg, rgb(76, 201, 255) 13.5593%, rgb(117, 101, 255) 13.5593%, rgb(117, 101, 255) 54.2373%, rgb(0, 213, 167) 54.2373%, rgb(0, 213, 167) 100%);"></div></div>
+        <div class="rightLegend">
+          <div class="item"><span class="dot d1"></span>Daily</div>
+          <div class="item"><span class="dot d2"></span>Weekly</div>
+          <div class="item"><span class="dot d3"></span>Closing</div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="title">Critical Activities</div>
+        <div class="subtitle">Auto-ranked by hours. Click the stars on any row to set the priority manually.</div>
+        <div id="criticalList"><div class="heatRow h5" style="animation-delay: 0ms;"><div class="heatStars"><span class="starBtn filled" title="Set priority to 1" style="animation-delay: 30ms;">★</span><span class="starBtn filled" title="Set priority to 2" style="animation-delay: 60ms;">★</span><span class="starBtn filled" title="Set priority to 3" style="animation-delay: 90ms;">★</span><span class="starBtn filled" title="Set priority to 4" style="animation-delay: 120ms;">★</span><span class="starBtn filled" title="Set priority to 5" style="animation-delay: 150ms;">★</span></div><div class="heatName">Reviewing Local Payments (2 days × 4 hours)</div><div class="heatHrs">8 hrs</div></div><div class="heatRow h5" style="animation-delay: 90ms;"><div class="heatStars"><span class="starBtn filled" title="Set priority to 1" style="animation-delay: 120ms;">★</span><span class="starBtn filled" title="Set priority to 2" style="animation-delay: 150ms;">★</span><span class="starBtn filled" title="Set priority to 3" style="animation-delay: 180ms;">★</span><span class="starBtn filled" title="Set priority to 4" style="animation-delay: 210ms;">★</span><span class="starBtn filled" title="Set priority to 5" style="animation-delay: 240ms;">★</span></div><div class="heatName">Reviewing In &amp; Out Payments (2 days × 4 hours)</div><div class="heatHrs">8 hrs</div></div><div class="heatRow h4" style="animation-delay: 180ms;"><div class="heatStars"><span class="starBtn filled" title="Set priority to 1" style="animation-delay: 210ms;">★</span><span class="starBtn filled" title="Set priority to 2" style="animation-delay: 240ms;">★</span><span class="starBtn filled" title="Set priority to 3" style="animation-delay: 270ms;">★</span><span class="starBtn filled" title="Set priority to 4" style="animation-delay: 300ms;">★</span><span class="starBtn" title="Set priority to 5" style="animation-delay: 330ms;">★</span></div><div class="heatName">Processing Intercompany Payments</div><div class="heatHrs">6 hrs</div></div><div class="heatRow h4" style="animation-delay: 270ms;"><div class="heatStars"><span class="starBtn filled" title="Set priority to 1" style="animation-delay: 300ms;">★</span><span class="starBtn filled" title="Set priority to 2" style="animation-delay: 330ms;">★</span><span class="starBtn filled" title="Set priority to 3" style="animation-delay: 360ms;">★</span><span class="starBtn filled" title="Set priority to 4" style="animation-delay: 390ms;">★</span><span class="starBtn" title="Set priority to 5" style="animation-delay: 420ms;">★</span></div><div class="heatName">Prepare ICOGS Report</div><div class="heatHrs">5 hrs</div><button class="resetBtn" title="Reset to automatic priority">↺</button></div><div class="heatRow h3" style="animation-delay: 360ms;"><div class="heatStars"><span class="starBtn filled" title="Set priority to 1" style="animation-delay: 390ms;">★</span><span class="starBtn filled" title="Set priority to 2" style="animation-delay: 420ms;">★</span><span class="starBtn filled" title="Set priority to 3" style="animation-delay: 450ms;">★</span><span class="starBtn" title="Set priority to 4" style="animation-delay: 480ms;">★</span><span class="starBtn" title="Set priority to 5" style="animation-delay: 510ms;">★</span></div><div class="heatName">Follow In‑Transit invoices</div><div class="heatHrs">3 hrs</div><button class="resetBtn" title="Reset to automatic priority">↺</button></div><div class="heatRow h2" style="animation-delay: 450ms;"><div class="heatStars"><span class="starBtn filled" title="Set priority to 1" style="animation-delay: 480ms;">★</span><span class="starBtn filled" title="Set priority to 2" style="animation-delay: 510ms;">★</span><span class="starBtn" title="Set priority to 3" style="animation-delay: 540ms;">★</span><span class="starBtn" title="Set priority to 4" style="animation-delay: 570ms;">★</span><span class="starBtn" title="Set priority to 5" style="animation-delay: 600ms;">★</span></div><div class="heatName">Review received invoices from purchasing department</div><div class="heatHrs">3 hrs</div><button class="resetBtn" title="Reset to automatic priority">↺</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:14px">
+    <div class="title">Month-End Closing &amp; Reporting Activities <button class="addBtn" onclick="addMonthly()">+ Add Activity</button></div>
+    <div class="monthly" id="monthlyList">
+      <div class="card" data-cat="closing" draggable="true" data-id="item8" data-manual-stars="4"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Prepare ICOGS Report</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">5</span> Hours</span></div><div class="bar"><div class="fill" style="width: 83.3333%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item9"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Processing Intercompany Payments</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">6</span> Hours</span></div><div class="bar"><div class="fill" style="width: 100%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item10"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Send Support Documents</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">3</span> Hours</span></div><div class="bar"><div class="fill" style="width: 50%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item11" data-manual-stars="2"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Intercompany In‑Transit Invoices</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">3</span> Hours</span></div><div class="bar"><div class="fill" style="width: 50%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item12"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Forex Analysis Reports</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">2</span> Hours</span></div><div class="bar"><div class="fill" style="width: 33.3333%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item13"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Intercompany Aging Reports</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">2</span> Hours</span></div><div class="bar"><div class="fill" style="width: 33.3333%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item14"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Royalty Calculations</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">2</span> Hours</span></div><div class="bar"><div class="fill" style="width: 33.3333%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item15"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Customs Financial Review</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">2</span> Hours</span></div><div class="bar"><div class="fill" style="width: 33.3333%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item16"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Intercompany Confirmation Emails</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">1</span> Hours</span></div><div class="bar"><div class="fill" style="width: 16.6667%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+      <div class="card" data-cat="closing" draggable="true" data-id="item17"><div class="cardTop"><span class="handle">⠿</span><input checked="" class="check" type="checkbox"><span class="txt" contenteditable="true">Management Fees, Loan Interest, Contract services &amp; Transportation</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">1</span> Hours</span></div><div class="bar"><div class="fill" style="width: 16.6667%;"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script>
+let idCounter=0;
+let firstRender=true;
+function assignId(el){ if(!el.dataset.id){ idCounter++; el.dataset.id='item'+idCounter; } }
+
+function animateCount(el,target){
+  const duration=700;
+  const start=performance.now();
+  function step(now){
+    const p=Math.min((now-start)/duration,1);
+    el.textContent=Math.round(p*target);
+    if(p<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function num(el){ let v=parseFloat(el.textContent.trim()); return isNaN(v)?0:v; }
+
+function updateOffState(el){
+  const checked=el.querySelector('.check').checked;
+  el.classList.toggle('off',!checked);
+}
+
+function toggleDesc(btn){
+  const container=btn.closest('.task')||btn.closest('.card');
+  const desc=container.querySelector('.desc');
+  desc.classList.toggle('show');
+  btn.textContent=desc.classList.contains('show')?'− hide description':'+ description';
+  if(desc.classList.contains('show')) desc.focus();
+}
+
+function autoStars(h){
+  if(h>=8) return 5;
+  if(h>=6) return 4;
+  if(h>=4) return 3;
+  if(h>=2) return 2;
+  return 1;
+}
+
+function setStars(id,n){
+  const el=document.querySelector(`[data-id="${id}"]`);
+  if(el){ el.dataset.manualStars=n; recalc(); }
+}
+function resetStars(id){
+  const el=document.querySelector(`[data-id="${id}"]`);
+  if(el){ delete el.dataset.manualStars; recalc(); }
+}
+
+function renderCritical(items){
+  const panel=document.getElementById('criticalList');
+  panel.innerHTML='';
+  if(items.length===0){
+    panel.innerHTML='<div style="color:#5b7aa6;font-size:13px;padding:8px">No active tasks yet.</div>';
+    return;
+  }
+  items.forEach((item,rowIdx)=>{
+    const row=document.createElement('div');
+    row.className='heatRow h'+item.stars;
+    row.style.animationDelay=(rowIdx*90)+'ms';
+    const starsWrap=document.createElement('div');
+    starsWrap.className='heatStars';
+    for(let i=1;i<=5;i++){
+      const s=document.createElement('span');
+      s.className='starBtn'+(i<=item.stars?' filled':'');
+      s.textContent='★';
+      s.title='Set priority to '+i;
+      s.style.animationDelay=(rowIdx*90+i*30)+'ms';
+      s.onclick=()=>setStars(item.id,i);
+      starsWrap.appendChild(s);
+    }
+    const name=document.createElement('div');
+    name.className='heatName';
+    name.textContent=item.name;
+    const hrs=document.createElement('div');
+    hrs.className='heatHrs';
+    hrs.textContent=item.hours+' hrs';
+    row.appendChild(starsWrap);
+    row.appendChild(name);
+    row.appendChild(hrs);
+    if(item.manual){
+      const reset=document.createElement('button');
+      reset.className='resetBtn';
+      reset.title='Reset to automatic priority';
+      reset.textContent='↺';
+      reset.onclick=()=>resetStars(item.id);
+      row.appendChild(reset);
+    }
+    panel.appendChild(row);
+  });
+}
+
+function collectItems(listId,selector){
+  return [...document.querySelectorAll('#'+listId+' '+selector)]
+    .filter(el=>el.querySelector('.check').checked)
+    .map(el=>{
+      const hours=num(el.querySelector('.hoursNum'));
+      const manual=el.dataset.manualStars?parseInt(el.dataset.manualStars):null;
+      return{
+        id:el.dataset.id,
+        name:el.querySelector('.txt').textContent.trim()||'(untitled)',
+        hours,
+        stars:manual!==null?manual:autoStars(hours),
+        manual:manual!==null
+      };
+    });
+}
+
+function recalc(){
+  const dailyTasks=[...document.querySelectorAll('#dailyList .task')];
+  dailyTasks.forEach(updateOffState);
+  const dailyChecked=dailyTasks.filter(t=>t.querySelector('.check').checked);
+  const dailyHours=dailyChecked.reduce((s,t)=>s+num(t.querySelector('.hoursNum')),0);
+
+  const weeklyTasks=[...document.querySelectorAll('#weeklyList .task')];
+  weeklyTasks.forEach(updateOffState);
+  const weeklyChecked=weeklyTasks.filter(t=>t.querySelector('.check').checked);
+  const weeklyHours=weeklyChecked.reduce((s,t)=>s+num(t.querySelector('.hoursNum')),0);
+
+  const cards=[...document.querySelectorAll('#monthlyList .card')];
+  cards.forEach(updateOffState);
+  const cardsChecked=cards.filter(c=>c.querySelector('.check').checked);
+  const monthHours=cardsChecked.reduce((s,c)=>s+num(c.querySelector('.hoursNum')),0);
+
+  const kpiVals={kpiDaily:dailyChecked.length,kpiWeekly:weeklyChecked.length,kpiMonthTasks:cardsChecked.length,kpiMonthHours:monthHours};
+  Object.entries(kpiVals).forEach(([id,val])=>{
+    const el=document.getElementById(id);
+    if(firstRender) animateCount(el,val); else el.textContent=val;
+  });
+
+  const maxHour=Math.max(1,...cards.map(c=>num(c.querySelector('.hoursNum'))));
+  cards.forEach((c,idx)=>{
+    const h=num(c.querySelector('.hoursNum'));
+    const targetW=(h/maxHour*100)+'%';
+    const fill=c.querySelector('.fill');
+    if(firstRender){
+      fill.style.width='0%';
+      setTimeout(()=>{ fill.style.width=targetW; },150+idx*90);
+    }else{
+      fill.style.width=targetW;
+    }
+  });
+
+  const total=Math.max(1,dailyHours+weeklyHours+monthHours);
+  const p1=dailyHours/total*100;
+  const p2=p1+weeklyHours/total*100;
+  const donut=document.getElementById('donut');
+  donut.style.background=
+    `conic-gradient(#4cc9ff 0 ${p1}%,#7565ff ${p1}% ${p2}%,#00d5a7 ${p2}% 100%)`;
+  if(firstRender){
+    setTimeout(()=>donut.classList.add('show'),200);
+  }else{
+    donut.classList.add('show');
+  }
+
+  const allItems=[
+    ...collectItems('dailyList','.task'),
+    ...collectItems('weeklyList','.task'),
+    ...collectItems('monthlyList','.card')
+  ].sort((a,b)=> b.stars-a.stars || b.hours-a.hours).slice(0,6);
+  renderCritical(allItems);
+  firstRender=false;
+}
+
+function delTask(btn){
+  const el=btn.closest('.task')||btn.closest('.card');
+  if(el){ el.remove(); recalc(); }
+}
+
+function addTask(cat){
+  const list=document.getElementById(cat+'List');
+  const unit=cat==='daily'?'hrs/day':'hrs/week';
+  const div=document.createElement('div');
+  div.className='task'; div.dataset.cat=cat; div.draggable=true;
+  div.innerHTML=`<div class="taskRow"><span class="handle">⠿</span><input class="check" checked type="checkbox"><span class="txt" contenteditable="true">New Task</span><span class="hours"><span class="hoursNum" contenteditable="true">1</span> ${unit}</span><button class="del" onclick="delTask(this)">✕</button></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>`;
+  assignId(div);
+  list.appendChild(div);
+  attachItemListeners(div);
+  recalc();
+}
+
+function addMonthly(){
+  const list=document.getElementById('monthlyList');
+  const div=document.createElement('div');
+  div.className='card'; div.dataset.cat='closing'; div.draggable=true;
+  div.innerHTML=`<div class="cardTop"><span class="handle">⠿</span><input checked class="check" type="checkbox"><span class="txt" contenteditable="true">New Activity</span><button class="del" onclick="delTask(this)">✕</button></div><div class="toprow"><span class="hrs"><span class="hoursNum" contenteditable="true">1</span> Hours</span></div><div class="bar"><div class="fill"></div></div><div class="desc" contenteditable="true"></div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>`;
+  assignId(div);
+  list.appendChild(div);
+  attachItemListeners(div);
+  recalc();
+}
+
+function attachItemListeners(scope){
+  scope.querySelectorAll('.check').forEach(c=>c.addEventListener('change',recalc));
+  scope.querySelectorAll('.txt').forEach(t=>t.addEventListener('input',recalc));
+  scope.querySelectorAll('.hoursNum').forEach(h=>{
+    h.addEventListener('input',recalc);
+    h.addEventListener('blur',()=>{ if(h.textContent.trim()==='') h.textContent='0'; recalc(); });
+  });
+}
+
+// ---- Drag and drop reordering ----
+let draggedEl=null;
+
+function attachDragList(containerId, itemSelector){
+  const container=document.getElementById(containerId);
+  container.addEventListener('dragstart', e=>{
+    const handle=e.target.closest('.handle');
+    const item=e.target.closest(itemSelector);
+    if(!handle || !item){ e.preventDefault(); return; }
+    draggedEl=item;
+    setTimeout(()=>item.classList.add('dragging'),0);
+  });
+  container.addEventListener('dragend', ()=>{
+    if(draggedEl) draggedEl.classList.remove('dragging');
+    draggedEl=null;
+    recalc();
+  });
+  container.addEventListener('dragover', e=>{
+    e.preventDefault();
+    if(!draggedEl) return;
+    const item=e.target.closest(itemSelector);
+    if(!item || item===draggedEl || item.parentNode!==container) return;
+    const rect=item.getBoundingClientRect();
+    const after=(e.clientY-rect.top)>rect.height/2;
+    container.insertBefore(draggedEl, after?item.nextSibling:item);
+  });
+}
+
+// ---- Light / Dark theme ----
+function applyTheme(mode){
+  document.body.classList.toggle('light', mode==='light');
+  const btn=document.getElementById('themeToggle');
+  if(btn) btn.textContent = mode==='light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+  try{ localStorage.setItem('dashboardTheme', mode); }catch(e){}
+}
+function toggleTheme(){
+  applyTheme(document.body.classList.contains('light') ? 'dark' : 'light');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  let saved='dark';
+  try{ saved=localStorage.getItem('dashboardTheme')||'dark'; }catch(e){}
+  applyTheme(saved);
+  document.querySelectorAll('.task,.card').forEach(assignId);
+  attachItemListeners(document.body);
+  attachDragList('dailyList','.task');
+  attachDragList('weeklyList','.task');
+  attachDragList('monthlyList','.card');
+  recalc();
+});
+</script>
+
+</body></html>
