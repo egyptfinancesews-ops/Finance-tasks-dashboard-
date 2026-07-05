@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0072)file:///C:/Users/saleha/Downloads/Ahmed%20Saleh%20Tasks%20Dashboard.html -->
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ahmed Saleh Tasks Dashboard</title>
 <style>
 :root{
@@ -175,7 +174,7 @@ header h2:focus,header .sub:focus{background:rgba(0,0,0,.25);box-shadow:0 0 0 2p
 <div class="hint">Click any text or hour number to edit. Drag ⠿ to reorder. Uncheck a task to mark it inactive.</div>
 <div class="wrap" id="dashboard">
   <div class="kpis">
-    <div class="kpi"><div class="num" id="kpiDaily">4</div><div>Daily Tasks</div></div>
+    <div class="kpi"><div class="num" id="kpiDaily">2</div><div>Daily Tasks</div></div>
     <div class="kpi"><div class="num" id="kpiWeekly">5</div><div>Weekly Tasks</div></div>
     <div class="kpi"><div class="num" id="kpiMonthTasks">10</div><div>Month-End Tasks</div></div>
     <div class="kpi"><div class="num" id="kpiMonthHours">27</div><div>Month-End Hours</div></div>
@@ -183,15 +182,15 @@ header h2:focus,header .sub:focus{background:rgba(0,0,0,.25);box-shadow:0 0 0 2p
 
   <div class="layout">
     <div class="panel">
-      <div class="title">Daily Responsibilities <button class="addBtn" onclick="addTask(&#39;daily&#39;)">+ Add Task</button></div>
+      <div class="title">Daily Responsibilities <button class="addBtn" onclick="addTask('daily')">+ Add Task</button></div>
       <div id="dailyList">
-        <div class="task" data-cat="daily" draggable="true" data-id="item1">
-          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Follow Daily Emails</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
+        <div class="task off" data-cat="daily" draggable="true" data-id="item1">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" type="checkbox"><span class="txt" contenteditable="true">Follow Daily Emails</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
           <div class="desc" contenteditable="true">Monitor, review, and respond to daily emails<br>To ensure timely communication, resolve operational issues, support ongoing financial activities</div>
           <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
         </div>
-        <div class="task" data-cat="daily" draggable="true" data-id="item2">
-          <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Follow Customs arrival Emails&nbsp;</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
+        <div class="task off" data-cat="daily" draggable="true" data-id="item2">
+          <div class="taskRow"><span class="handle">⠿</span><input class="check" type="checkbox"><span class="txt" contenteditable="true">Follow Customs arrival Emails&nbsp;</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div>
           <div class="desc" contenteditable="true">track incoming shipments</div>
           <div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div>
         </div>
@@ -202,7 +201,7 @@ header h2:focus,header .sub:focus{background:rgba(0,0,0,.25);box-shadow:0 0 0 2p
         </div>
       <div class="task" data-cat="daily" draggable="true" data-id="item18"><div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Recording Intercompany invoices on system</span><span class="hours"><span class="hoursNum" contenteditable="true">2</span> hrs/day</span><button class="del" onclick="delTask(this)">✕</button></div><div class="desc" contenteditable="true">After receiving and review intercompany invoices, classify them according to their nature (Raw Materials, Equipment, Spare Parts, or other categories), and record them accurately in the ERP system.</div><div class="cardFooter"><button class="noteToggle" onclick="toggleDesc(this)">+ description</button></div></div></div>
 
-      <div class="title" style="margin-top:14px">Weekly Responsibilities <button class="addBtn" onclick="addTask(&#39;weekly&#39;)">+ Add Task</button></div>
+      <div class="title" style="margin-top:14px">Weekly Responsibilities <button class="addBtn" onclick="addTask('weekly')">+ Add Task</button></div>
       <div id="weeklyList">
         <div class="task" data-cat="weekly" draggable="true" data-id="item4">
           <div class="taskRow"><span class="handle">⠿</span><input class="check" checked="" type="checkbox"><span class="txt" contenteditable="true">Reviewing Local Payments (2 days × 4 hours)</span><span class="hours"><span class="hoursNum" contenteditable="true">8</span> hrs/week</span><button class="del" onclick="delTask(this)">✕</button></div>
@@ -230,7 +229,7 @@ header h2:focus,header .sub:focus{background:rgba(0,0,0,.25);box-shadow:0 0 0 2p
     <div>
       <div class="panel">
         <div class="title">Workload Distribution</div>
-        <div class="donutwrap"><div class="donut show" id="donut" style="background: conic-gradient(rgb(76, 201, 255) 0deg, rgb(76, 201, 255) 13.5593%, rgb(117, 101, 255) 13.5593%, rgb(117, 101, 255) 54.2373%, rgb(0, 213, 167) 54.2373%, rgb(0, 213, 167) 100%);"></div></div>
+        <div class="donutwrap"><div class="donut show" id="donut" style="background: conic-gradient(rgb(76, 201, 255) 0deg, rgb(76, 201, 255) 7.27273%, rgb(117, 101, 255) 7.27273%, rgb(117, 101, 255) 50.9091%, rgb(0, 213, 167) 50.9091%, rgb(0, 213, 167) 100%);"></div></div>
         <div class="rightLegend">
           <div class="item"><span class="dot d1"></span>Daily</div>
           <div class="item"><span class="dot d2"></span>Weekly</div>
@@ -456,7 +455,10 @@ function addMonthly(){
 }
 
 function attachItemListeners(scope){
-  scope.querySelectorAll('.check').forEach(c=>c.addEventListener('change',recalc));
+  scope.querySelectorAll('.check').forEach(c=>c.addEventListener('change',e=>{
+    e.target.toggleAttribute('checked', e.target.checked);
+    recalc();
+  }));
   scope.querySelectorAll('.txt').forEach(t=>t.addEventListener('input',recalc));
   scope.querySelectorAll('.hoursNum').forEach(h=>{
     h.addEventListener('input',recalc);
@@ -492,6 +494,15 @@ function attachDragList(containerId, itemSelector){
   });
 }
 
+function storageAvailable(){
+  try{
+    const k='__test__';
+    localStorage.setItem(k,'1');
+    localStorage.removeItem(k);
+    return true;
+  }catch(e){ return false; }
+}
+
 // ---- Auto-save content so a refresh doesn't lose edits (same browser only) ----
 function saveState(){
   try{
@@ -521,6 +532,7 @@ function loadState(){
 
 // ---- Download a standalone copy with current edits baked in (for re-uploading to GitHub) ----
 function downloadCopy(){
+  document.querySelectorAll('.check').forEach(c=>c.toggleAttribute('checked', c.checked));
   const clone=document.documentElement.cloneNode(true);
   const html='<!DOCTYPE html>\n'+clone.outerHTML;
   const blob=new Blob([html],{type:'text/html'});
@@ -548,6 +560,10 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!isNaN(n)&&n>maxId) maxId=n;
   });
   idCounter=maxId;
+  if(!storageAvailable()){
+    const hint=document.querySelector('.hint');
+    if(hint) hint.innerHTML='⚠️ Auto-save is blocked in this browser for local files. Open the page via its GitHub Pages web link for auto-save to work, and use "Download Updated File" to keep your edits either way.';
+  }
   let saved='dark';
   try{ saved=localStorage.getItem('dashboardTheme')||'dark'; }catch(e){}
   applyTheme(saved);
